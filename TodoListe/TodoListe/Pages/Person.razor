@@ -1,0 +1,49 @@
+﻿@page "/person"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using TodoList.Services
+@using TodoListe.Share.DTO
+@inject IPersonService _PersonService
+
+<div class="centered-container">
+    <div class="todo-form">
+        <PageTitle>Person</PageTitle>
+
+        <h1>Personen</h1>
+
+        <EditForm Model="@todoPerson" OnValidSubmit="CreateNewPerson">
+            <DataAnnotationsValidator />
+                
+            <div class="form-group">
+                <label class="form-firstName-lable">Firstname</label>
+                <InputText class="form-firstName" @bind-Value="todoPerson.Firstname" placeholder="Your Firstname" />
+                <ValidationMessage For="() => todoPerson.Firstname" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-lastname-lable">Lastname</label>
+                <InputText class="form-lastname" @bind-Value="todoPerson.Lastname" placeholder="Your Lastname" />
+                <ValidationMessage For="() => todoPerson.Lastname" />
+            </div>
+
+            <button type="submit">Add Person</button>
+        </EditForm>
+
+        <ul class="todo-list">
+            @foreach (var person in todoPersons)
+            {
+                <li>
+                    <label>@person.Firstname @person.Lastname</label>
+                    <button @onclick="() => RemoveTodoPerson(person)">Remove</button>
+                </li>
+            }
+        </ul>
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+            <div class="alert alert-danger">
+                @_errorMessage
+            </div>
+        }
+    </div>
+</div>
+

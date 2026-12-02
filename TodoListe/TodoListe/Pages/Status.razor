@@ -1,0 +1,48 @@
+﻿@page "/status"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using TodoList.Services
+@using TodoListe.Share.DTO
+@using TodoListe.Interface
+@inject IStatusService _StatusService
+
+<div class="centered-container">
+    <div class="todo-form">
+        <PageTitle>Status</PageTitle>
+
+        <h1>Status</h1>
+
+        <EditForm Model="@todoStatus" OnValidSubmit="CreateNewStatus">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label class="form-status-label">Status Name</label>
+                <InputText class="form-status" @bind-Value="todoStatus.Name" placeholder="Status: Finished" />
+                <ValidationMessage For="() => todoStatus.Name" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-description-label">Description</label>
+                <InputText class="form-description" @bind-Value="todoStatus.Description" placeholder="Optional description" />
+                <ValidationMessage For="() => todoStatus.Description" />
+            </div>
+
+            <button type="submit">Add Status</button>
+        </EditForm>
+        <ul class ="todo-list">
+            @foreach (var status in todoStatuse)
+            {
+                <li>
+                    <label>@status.Name</label>
+                    <button @onclick="() => RemoveTodoStatus(status)">Remove</button>
+                </li>
+            }
+        </ul>
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+            <div class="alert alert-danger">
+                @_errorMessage
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@page "/Login"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@using TodoList.Services
+@using TodoListe.Share.DTO
+@using TodoListe.Interface
+@inject IJSRuntime JSRuntime
+@inject IAuthService _authService
+<PageTitle>Login for Access to ToDo-App</PageTitle>
+
+<div class="centered-container">
+    <div class="todo-form">
+        <h3>Login</h3>
+        <EditForm Model="@login" OnValidSubmit="HandleLogin">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label>Email</label>
+                <InputText @bind-Value="login.Email" type="email" placeholder="Enter Email" />
+                <ValidationMessage For="() => login.Email" />
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <InputText @bind-Value="login.Password" type="password" placeholder="Enter Password" />
+                <ValidationMessage For="() => login.Password" />
+            </div>
+
+            <button type="submit">LogIn</button>
+        </EditForm>
+
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+                <div class="alert alert-danger">
+                @_errorMessage
+                </div>
+        }
+    </div>
+</div>

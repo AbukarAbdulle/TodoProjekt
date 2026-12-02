@@ -1,0 +1,47 @@
+﻿@page "/priority"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using TodoListe.Services
+@using TodoListe.Share.DTO
+@inject IPriorityService _PriorityService
+<div class="centered-container">
+    <div class="todo-form">
+        <PageTitle>Priority</PageTitle>
+
+        <h1>Priorities</h1>
+
+        <EditForm Model="@todoPriority" OnValidSubmit="CreateNewPriority">
+        <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label class="form-priority-lable">Priority</label>
+                <InputText class="form-priority" @bind-Value="todoPriority.Name" placeholder="High Priority"/>
+                <ValidationMessage For="() => todoPriority.Name" />
+            </div>
+
+            <div class="form-group">
+                <label for="form-item-lable">Item ID</label>
+                <InputNumber id="form-item" @bind-Value="todoPriority.ItemId" type="number" />
+                <ValidationMessage For="() => todoPriority.ItemId" />
+            </div>
+
+            <button type="submit">Add Priority</button>
+        </EditForm>
+
+        <ul class="todo-list">
+            @foreach (var priority in todoPriorities)
+            {
+                <li>
+                    <label>@priority.Name</label>
+                    <button @onclick="() => RemoveTodoPriority(priority)">Remove</button>
+                </li>
+            }
+        </ul>
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+            <div class="alert alert-danger">
+                @_errorMessage
+            </div>
+        }
+    </div>
+</div>

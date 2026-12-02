@@ -1,0 +1,70 @@
+﻿.todo-form h3 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 0.8rem;
+}
+
+    .form-group label {
+        color: #ffffff;
+    }
+
+    .form-group input,
+    button[type="submit"] {
+        width: 100%;
+        padding: 0.5rem;
+        margin-top: 0.3rem;
+        border: 1px solid #bdbdbd;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+button[type="submit"] {
+    background-color: #00796b;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    button[type="submit"]:hover {
+        background-color: #00574b;
+    }
+
+.alert {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    color: white;
+    background-color: #ff5252;
+    border-radius: 4px;
+    text-align: center;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #a8d8b9;
+    height: 100%;
+    overflow: hidden;
+}
+
+.centered-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.todo-form {
+    background-color: #33b176;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}

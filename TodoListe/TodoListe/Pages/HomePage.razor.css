@@ -1,0 +1,36 @@
+﻿body[b-9xtf60p4op], html[b-9xtf60p4op] {
+    margin: 0;
+    padding: 0;
+    background-color: #a8d8b9;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.centered-container[b-9xtf60p4op] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.Main-HomePage[b-9xtf60p4op] {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 10px rgb(162 35 202);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.Main-HomePage h1[b-9xtf60p4op] {
+    color: #00796b;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.Main-HomePage p[b-9xtf60p4op] {
+    color: #555555;
+    font-size: 1.2rem;
+    margin-top: 0;
+}

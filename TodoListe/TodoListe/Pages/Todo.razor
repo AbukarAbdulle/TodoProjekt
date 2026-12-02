@@ -1,0 +1,64 @@
+﻿@page "/todo"
+@using Microsoft.AspNetCore.Components.Forms
+@using TodoList.Services
+@using TodoListe.Share.DTO
+@inject ITodoService _TodoService
+
+<div class="centered-container">
+    <div class="todo-form">
+
+        <p>Todos to Complete @todoItems.Count(item => !item.IsCompleted)</p>
+
+        <h1>Todo Items</h1>
+
+        <EditForm Model="@item" OnValidSubmit="SaveTodoItem">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label>Todo Task</label>
+                <InputText @bind-Value="item.Name" type="text" placeholder="Make the Dishes" />
+                <ValidationMessage For="() => item.Name" />
+            </div>
+
+            <div class="form-group">
+                <label>Status ID</label>
+                <InputNumber @bind-Value="item.StatusId" type="number" />
+                <ValidationMessage For="() => item.StatusId" />
+            </div>
+
+            <div class="form-group">
+                <label>Priority ID</label>
+                <InputNumber @bind-Value="item.PriorityId" type="number" />
+                <ValidationMessage For="() => item.PriorityId" />
+            </div>
+
+            <div class="form-group">
+                <label>Person ID</label>
+                <InputNumber @bind-Value="item.PersonId" type="number" />
+                <ValidationMessage For="() => item.PersonId" />
+            </div>
+
+            <button type="submit">@(isEditMode ? "Save Changes" : "Add Task")</button>
+
+
+        </EditForm>
+
+        <ul class="todo-list">
+            @foreach (var item in todoItems)
+            {
+                <li>
+                    <input type="checkbox" @bind="item.IsCompleted" />
+                    <label>@item.Name</label>
+                    <button @onclick="() => RemoveTodoItem(item)">Remove</button>
+                    <button @onclick="() => EditTodoItem(item)">Edit</button>
+                </li>
+            }
+        </ul>
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+            <div class="alert alert-danger">
+                @_errorMessage
+            </div>
+        }
+    </div>
+</div>

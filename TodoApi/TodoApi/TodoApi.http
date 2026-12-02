@@ -1,0 +1,47 @@
+@TodoApi_HostAddress = http://localhost:5018
+
+GET {{TodoApi_HostAddress}}/api/TodoItem
+Accept: application/json
+
+###
+
+GET {{TodoApi_HostAddress}}/api/TodoItem/1
+Accept: application/json
+
+###
+
+GET {{TodoApi_HostAddress}}/api/TodoStatus
+Accept: application/json
+
+###
+
+POST {{TodoApi_HostAddress}}/api/TodoPersonen
+Content-Type: application/json
+
+{
+  "firstname": "Max",
+  "lastname": "Muster"
+}
+
+###
+
+POST {{TodoApi_HostAddress}}/api/AuthManagement/Register
+Content-Type: application/json
+
+{
+  "username": "test",
+  "email": "test@example.com",
+  "password": "Test1234!"
+}
+
+###
+
+POST {{TodoApi_HostAddress}}/api/AuthManagement/Login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test1234!"
+}
+
+###
